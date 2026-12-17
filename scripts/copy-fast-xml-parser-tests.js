@@ -38,10 +38,7 @@ const parseFile = (allTests, content, filePath) => {
           const backtickIndex = line.indexOf('= `')
           const lastBacktickIndex = line.lastIndexOf('`')
           if (backtickIndex !== -1) {
-            if (
-              lastBacktickIndex !== -1 &&
-              lastBacktickIndex > backtickIndex + 2
-            ) {
+            if (lastBacktickIndex !== -1 && lastBacktickIndex > backtickIndex + 2) {
               testLines.push(line.slice(backtickIndex + 3, lastBacktickIndex))
               allTests.push({
                 testName: getTestName(basename(filePath), index++),
@@ -55,9 +52,7 @@ const parseFile = (allTests, content, filePath) => {
             break
           }
           if (doubleQuoteIndex !== -1) {
-            testLines.push(
-              line.slice(doubleQuoteIndex + 3, lastDoubleQuoteIndex),
-            )
+            testLines.push(line.slice(doubleQuoteIndex + 3, lastDoubleQuoteIndex))
             if (line.endsWith(';')) {
               allTests.push({
                 testName: getTestName(basename(filePath), index++),
@@ -69,11 +64,7 @@ const parseFile = (allTests, content, filePath) => {
             }
             break
           }
-          if (
-            line.includes('fs.read') ||
-            line.includes('editor.getValue') ||
-            line.includes(`xmlData ="`)
-          ) {
+          if (line.includes('fs.read') || line.includes('editor.getValue') || line.includes(`xmlData ="`)) {
             break
           }
           throw new Error(`expected string in ${filePath}, got ${line}`)
